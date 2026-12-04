@@ -19,6 +19,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 MEDIA_URL='/upload/'
 MEDIA_ROOT=os.path.join(BASE_DIR,"upload")
 
+# Tự động chuyển ảnh upload (ImageField + CKEditor) sang WebP - xem sleekweb/storage.py
+STORAGES = {
+    "default": {"BACKEND": "sleekweb.storage.WebPFileSystemStorage"},
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+}
+WEBP_QUALITY = 90          # 1-100: càng cao càng nét, file càng nặng
+WEBP_MAX_DIMENSION = 2560  # cạnh dài tối đa (px); 0 = giữ nguyên kích thước gốc
+
 CKEDITOR_UPLOAD_PATH = "CKeditor/"
 CKEDITOR_IMAGE_BACKEND = "pillow"
 CKEDITOR_CONFIGS = {
