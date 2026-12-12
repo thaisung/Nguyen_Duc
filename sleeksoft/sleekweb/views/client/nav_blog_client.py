@@ -77,7 +77,7 @@ def nav_blog_client(request):
         except:
             context['obj'] = {}
 
-        context['list_BlogPost'] =  BlogPost.objects.all().order_by('-id')
+        context['list_BlogPost'] =  BlogPost.objects.defer('Content').order_by('-id')
         s = request.GET.get('s')
         if s:
             context['list_BlogPost'] = context['list_BlogPost'].filter(Q(Title__icontains=s)).order_by('-id')
@@ -126,7 +126,7 @@ def nav_blog_detail_client(request,slug):
 
         
 
-        context['list_BlogPost'] =  BlogPost.objects.all().order_by('-id')
+        context['list_BlogPost'] =  BlogPost.objects.defer('Content').order_by('-id')[:5]
 
         try:
             context['obj_Blog'] = BlogPost.objects.get(Slug=slug)

@@ -117,8 +117,11 @@ urlpatterns = [
     # path('admin/', admin.site.urls),
 
     #api
-    path('add-mb', add_dsdt_mb,name='add_dsdt_mb'),
-    path('add-mn', add_dsdt_mn,name='add_dsdt_mn'),
+    # ĐÃ TẮT: 2 route này XÓA rồi nạp lại toàn bộ đại lý từ mb.json/mn.json
+    # khi có bất kỳ request GET nào (không cần đăng nhập) -> bot vào là mất dữ liệu.
+    # Nếu cần nạp lại: python manage.py shell -> gọi add_dsdt_mb / add_dsdt_mn.
+    # path('add-mb', add_dsdt_mb,name='add_dsdt_mb'),
+    # path('add-mn', add_dsdt_mn,name='add_dsdt_mn'),
     path('api/search', search_client, name='search_client'),
     #endapi
 

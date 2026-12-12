@@ -68,7 +68,7 @@ class detail_product_Sitemap(Sitemap):
 
     def items(self):
         # Lấy tất cả các Category_product từ cơ sở dữ liệu
-        return Product.objects.all()
+        return Product.objects.only('id', 'Slug', 'Update_time').order_by('id')
 
     def lastmod(self, obj):
         return obj.Update_time
@@ -84,7 +84,7 @@ class detail_BlogPost_Sitemap(Sitemap):
 
     def items(self):
         # Lấy tất cả các Category_product từ cơ sở dữ liệu
-        return BlogPost.objects.all()
+        return BlogPost.objects.only('id', 'Slug', 'Update_time').order_by('id')
 
     def lastmod(self, obj):
         return obj.Update_time
@@ -100,7 +100,7 @@ class detail_KqlsPost_Sitemap(Sitemap):
 
     def items(self):
         # Lấy tất cả các Category_product từ cơ sở dữ liệu
-        return KqlsPost.objects.all()
+        return KqlsPost.objects.only('id', 'Slug', 'Update_time').order_by('id')
 
     def lastmod(self, obj):
         return obj.Update_time

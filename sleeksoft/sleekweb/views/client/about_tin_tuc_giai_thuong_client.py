@@ -78,7 +78,7 @@ def about_tin_tuc_giai_thuong_client(request):
             context['obj1'] = Edit_ttgt.objects.get(Count=1)
         except:
             context['obj1'] = {}
-        context['list_Edit_ttgt1'] = Edit_ttgt1.objects.all().order_by('Order')
+        context['list_Edit_ttgt1'] = Edit_ttgt1.objects.defer('Content').order_by('Order')
         context['list_Product'] = Product.objects.all()
         context['list_image_slider_3'] = Photo_Slider.objects.filter(Count=3)
         context['obj_Seo_Page'] = Seo_Page.objects.filter(Name_Page='TTGT').first()
@@ -97,7 +97,7 @@ def about_tin_tuc_giai_thuong_detail_client(request,slug):
             context['obj1'] = Edit_ttgt1.objects.get(Slug=slug)
         except:
             context['obj1'] = {}
-        context['list_ttgt1'] = Edit_ttgt1.objects.all().order_by('-id')
+        context['list_ttgt1'] = Edit_ttgt1.objects.defer('Content').order_by('-id')[:5]
         context['list_Product'] = Product.objects.all()
         context['list_image_slider_3'] = Photo_Slider.objects.filter(Count=3)
         # print('context:',context)

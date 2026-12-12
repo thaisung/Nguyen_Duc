@@ -101,7 +101,7 @@ def link_ket_qua_lam_san_client(request):
         #     # Trả về redirect về trang chủ hoặc trang 404 tùy ý
         #     return redirect('/')
 
-        context['list_KqlsPost'] =  KqlsPost.objects.all().order_by('-id')
+        context['list_KqlsPost'] =  KqlsPost.objects.defer('Content').order_by('-id')
         s = request.GET.get('s')
         if s:
             context['list_KqlsPost'] = context['list_KqlsPost'].filter(Q(Title__icontains=s)).order_by('-id')
@@ -127,7 +127,7 @@ def kqls_post_detail_client(request,slug):
         except:
             context['obj'] = {}
 
-        context['list_KqlsPost'] =  KqlsPost.objects.all().order_by('-id')
+        context['list_KqlsPost'] =  KqlsPost.objects.defer('Content').order_by('-id')[:5]
 
         try:
             context['obj_Kqls_post'] = KqlsPost.objects.get(Slug=slug)
