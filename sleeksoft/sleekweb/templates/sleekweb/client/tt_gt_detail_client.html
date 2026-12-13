@@ -1,4 +1,5 @@
 {% extends './base_client.html' %}
+{% load sleek_tags %}
 {% block title %}
     <title>{{obj1.Seo_Title}}</title>
 {% endblock %}
@@ -49,7 +50,7 @@
 
       <article class="blog-detail-main">
         <div class="ckeditor-content">
-          {{ obj1.Content|safe }}
+          {{ obj1.Content|lazy_images }}
         </div>
 
         {% url 'about_tin_tuc_giai_thuong_detail_client' slug=obj1.Slug as detail_path %}

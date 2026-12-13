@@ -1,0 +1,50 @@
+<!-- ████ TESTIMONIALS ████ -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-tag">Đánh giá</span>
+      <h2>Khách Hàng Nói Gì Về HYDRINITY</h2>
+      <p>Phản hồi từ khách hàng, sau khi trải nghiệm liệu trình chăm sóc da từ HYDRINITY</p>
+    </div>
+    <div class="test-grid fade-up">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Serum cấp ẩm thấm nhanh, da mình mềm mịn thấy rõ chỉ sau vài ngày. Trang điểm cũng ăn nền hơn hẳn."</p>
+        <div class="test-author">
+          <div class="test-avatar">M</div>
+          <div><div class="test-name">Mai Anh</div><div class="test-loc">TP. Hồ Chí Minh</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Da nhạy cảm của mình rất dễ kích ứng nhưng dùng bộ phục hồi của HYDRINITY lại dịu hẳn, không còn đỏ rát."</p>
+        <div class="test-author">
+          <div class="test-avatar">L</div>
+          <div><div class="test-name">Lan Phương</div><div class="test-loc">Hà Nội</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Sau liệu trình peel, mình dùng gel phục hồi theo tư vấn và da ổn định nhanh. Thành phần rõ ràng, rất yên tâm."</p>
+        <div class="test-author">
+          <div class="test-avatar">H</div>
+          <div><div class="test-name">Hoàng Anh</div><div class="test-loc">Đà Nẵng</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████ CTA ████ -->
+<section class="cta-section" id="contact">
+  <div class="container fade-up">
+    <h2>Tin Tức Mới Nhất Của HYDRINITY</h2>
+    <p>Đăng ký nhận bản tin để cập nhật kiến thức chăm sóc da và ưu đãi độc quyền từ HYDRINITY.</p>
+    <form class="cta-form" id="signupEmailForm" novalidate>
+      {% csrf_token %}
+      <input type="email" id="signupEmailInput" name="email" placeholder="Nhập email của bạn..." required autocomplete="email">
+      <button type="submit" id="signupEmailBtn">Đăng ký</button>
+    </form>
+    <p class="cta-msg" id="signupEmailMsg" aria-live="polite"></p>
+  </div>
+</section>

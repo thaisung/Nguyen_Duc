@@ -1,4 +1,5 @@
 {% extends './base_client.html' %}
+{% load sleek_tags %}
 {% block title %}
     <title>{{ obj_Blog.Seo_Title }}</title>
 {% endblock %}
@@ -114,7 +115,7 @@
         </header>
 
         <div class="ckeditor-content">
-          {{ obj_Blog.Content|safe }}
+          {{ obj_Blog.Content|lazy_images }}
         </div>
       </article>
 
@@ -141,7 +142,7 @@
         <div class="sidebar-box">
           <div class="sidebar-head">Sản phẩm</div>
           <ul class="sidebar-list">
-            {% for i in list_Product|slice:":5" %}
+            {% for i in list_Product %}
             <li>
               <a href="{% url 'slug_router' slug=i.Slug %}" class="sidebar-item">
                 <div class="sidebar-item__thumb">

@@ -1,8 +1,39 @@
 from django import forms
-from .models import *
-from ckeditor_uploader.widgets import CKEditorUploadingWidget
 
-class ProductForm(forms.ModelForm):
+from .models import BlogPost, Edit_kqls1, Edit_ttgt1, KqlsPost, Product
+
+IMAGE_ERROR = 'File này không phải ảnh hợp lệ hoặc đã bị hỏng.'
+ERROR_MESSAGES = {
+    'required': 'Vui lòng không để trống.',
+    'unique': 'Giá trị này đã được dùng, vui lòng nhập giá trị khác.',
+    'max_length': 'Tối đa %(limit_value)d ký tự (đang có %(show_value)d).',
+}
+INVALID_MESSAGES = {
+    forms.SlugField: 'Chỉ dùng chữ không dấu, số, dấu - và _, không có khoảng trắng. Ví dụ: kem-duong-am',
+    forms.URLField: 'Link chưa đúng, phải có dạng https://...',
+    forms.ImageField: IMAGE_ERROR,
+}
+
+
+class AdminForm(forms.ModelForm):
+    """Form quản trị với thông báo lỗi tiếng Việt."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.error_messages.update(ERROR_MESSAGES)
+            if type(field) in INVALID_MESSAGES:
+                field.error_messages['invalid'] = INVALID_MESSAGES[type(field)]
+            if isinstance(field, forms.ImageField):
+                field.error_messages.update({
+                    'invalid_image': IMAGE_ERROR,
+                    'invalid_extension': IMAGE_ERROR,
+                    'empty': 'File ảnh bị rỗng.',
+                    'max_length': 'Tên file ảnh quá dài, vui lòng đổi tên ngắn hơn.',
+                })
+
+
+class ProductForm(AdminForm):
     class Meta:
         model = Product
         fields = [
@@ -34,7 +65,7 @@ class ProductForm(forms.ModelForm):
             'Avatar': 'Ảnh đại diện'
         }
 
-class BlogPostForm(forms.ModelForm):
+class BlogPostForm(AdminForm):
     class Meta:
         model = BlogPost
         fields = ['Slug','Seo_Title','Seo_Description','Title', 'Content','Avatar']
@@ -47,7 +78,7 @@ class BlogPostForm(forms.ModelForm):
             'Avatar': 'Ảnh đại diện'
         }
 
-class ttgt1Form(forms.ModelForm):
+class ttgt1Form(AdminForm):
     class Meta:
         model = Edit_ttgt1
         fields = ['Slug','Seo_Title','Seo_Description','Title','Category', 'Content','Photo']
@@ -61,7 +92,7 @@ class ttgt1Form(forms.ModelForm):
             'Photo': 'Ảnh đại diện'
         }
 
-class Edit_kqls1_Form(forms.ModelForm):
+class Edit_kqls1_Form(AdminForm):
     class Meta:
         model = Edit_kqls1
         fields = ['Content']
@@ -69,7 +100,7 @@ class Edit_kqls1_Form(forms.ModelForm):
             'Content': 'Nội dung bài viết',
         }
 
-class KqlsPostForm(forms.ModelForm):
+class KqlsPostForm(AdminForm):
     class Meta:
         model = KqlsPost
         fields = ['Slug','Seo_Title','Seo_Description','Title', 'Content','Avatar']
@@ -81,4 +112,3 @@ class KqlsPostForm(forms.ModelForm):
             'Content': 'Nội dung bài viết',
             'Avatar': 'Ảnh đại diện'
         }
-

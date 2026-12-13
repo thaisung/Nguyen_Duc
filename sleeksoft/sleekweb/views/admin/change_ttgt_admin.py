@@ -1,66 +1,11 @@
-from ...models import *
-
-from django.shortcuts import render
-from django.views.decorators.csrf import csrf_exempt
-from django.shortcuts import get_list_or_404, get_object_or_404
-from django.core.paginator import Paginator
-
-
-from django.http import HttpResponse
-import requests
-import time
-
-from django.db import models
-from django.utils import timezone
-
-import os
-
-from datetime import datetime
-
-from django.shortcuts import redirect
-from django.contrib.auth.hashers import make_password
-from django.contrib.auth import authenticate, login, logout
-
-from django.contrib.postgres.search import TrigramSimilarity
-from django.db.models import Q
-from django.shortcuts import render, redirect, reverse
-from django.contrib.auth import authenticate, login
-from django.contrib.auth import logout
-from datetime import datetime
-from django.contrib import messages
-import random
-import string
-from django.contrib.auth import update_session_auth_hash
-from datetime import datetime, timedelta
-from django.utils.timezone import make_aware
-
-# from PIL import Image, ImageDraw, ImageFont
-import requests
-from io import BytesIO
-
-import random
-import string
-
-import base64
-
-import time
-from django.http import JsonResponse
-
-import re
-import json
-
 from django.conf import settings
+from django.core.paginator import Paginator
 from django.db.models import Q
-
-import datetime
-
-import json
 from django.http import JsonResponse
-from django.views.decorators.csrf import csrf_exempt
+from django.shortcuts import get_object_or_404, redirect, render
 
-
-import base64
-from ...forms import *
+from ...forms import ttgt1Form
+from ...models import Edit_ttgt, Edit_ttgt1, Seo_Page
 
 
 def change_ttgt_admin(request):
@@ -72,7 +17,7 @@ def change_ttgt_admin(request):
         context = {
         'form': form,
         }
-        list_Edit_ttgt1 =Edit_ttgt1.objects.all().order_by('Order')
+        list_Edit_ttgt1 =Edit_ttgt1.objects.defer('Content').order_by('Order')
         s = request.GET.get('s')
         if s:
             list_Edit_ttgt1 = list_Edit_ttgt1.filter(Q(Title__icontains=s)).order_by('Order')
@@ -127,65 +72,40 @@ def change_ttgt1_admin(request):
             except:
                 print('Not obj')
             return redirect('change_ttgt_admin')
-def clean_content(content):
-    # Loại bỏ các ký tự &nbsp; và thay thế bằng khoảng trắng thông thường
-    content = content.replace('&nbsp;', ' ')
-    
-    # # Loại bỏ các thẻ HTML không mong muốn (có thể thêm hoặc chỉnh sửa tùy ý)
-    # content = re.sub(r'<script.*?>.*?</script>', '', content, flags=re.DOTALL)  # Loại bỏ thẻ script
-    # content = re.sub(r'<!--.*?-->', '', content, flags=re.DOTALL)  # Loại bỏ bình luận HTML
 
-    # # Thêm bất kỳ xử lý làm sạch nào khác nếu cần
-    
-    return content
+
+def clean_content(content):
+    return (content or '').replace('&nbsp;', ' ')
 
 
 def change_ttgt1_add_admin(request):
-    if request.method == 'GET':
-        form = ttgt1Form()
-        context = {
-        'form': form,
-        }
-        return render(request, 'sleekweb/admin/change_ttgt1_add_admin.html',context, status=200)
-    if request.method == 'POST':
-        form = ttgt1Form(request.POST, request.FILES)  # BẮT BUỘC phải có request.FILES
-        if form.is_valid():
-            # Lấy nội dung từ form
-            content = form.cleaned_data['Content']
-            
-            # Làm sạch nội dung trước khi lưu
-            cleaned_content = clean_content(content)
-            
-            # Lưu vào model (hoặc xử lý thêm nếu cần)
-            form.instance.Content = cleaned_content
-            form.save()
-            return redirect('change_ttgt_admin')  # hoặc chuyển đến trang khác
+    if not request.user.is_authenticated:
+        return redirect('login_admin')
+    form = ttgt1Form(request.POST or None, request.FILES or None)
+    if request.method == 'POST' and form.is_valid():
+        form.instance.Content = clean_content(form.cleaned_data['Content'])
+        form.save()
+        return redirect('change_ttgt_admin')
+
+    # Mở trang lần đầu, hoặc nhập sai: hiện lại form kèm lỗi và nội dung đã gõ
+    return render(request, 'sleekweb/admin/change_ttgt1_add_admin.html', {'form': form})
+
 
 def change_ttgt1_edit_admin(request, pk):
-    obj_ttgt1 = Edit_ttgt1.objects.get(pk=pk)  # Lấy bài viết theo pk
+    if not request.user.is_authenticated:
+        return redirect('login_admin')
+    form = ttgt1Form(request.POST or None, request.FILES or None, instance=get_object_or_404(Edit_ttgt1, pk=pk))
+    if request.method == 'POST' and form.is_valid():
+        form.instance.Content = clean_content(form.cleaned_data['Content'])
+        form.save()
+        return redirect('change_ttgt_admin')
 
-    if request.method == 'GET':
-        form = ttgt1Form(instance=obj_ttgt1)  # Gán instance
-        context = {
-            'form': form,
-            'obj_ttgt1': obj_ttgt1,
-        }
-        return render(request, 'sleekweb/admin/change_ttgt1_edit_admin.html', context, status=200)
+    return render(request, 'sleekweb/admin/change_ttgt1_edit_admin.html', {
+        'form': form,
+        'obj_ttgt1': Edit_ttgt1.objects.get(pk=pk),  # bản đang lưu, không lẫn dữ liệu vừa nhập sai
+    })
 
-    if request.method == 'POST':
-        form = ttgt1Form(request.POST, request.FILES, instance=obj_ttgt1)  # Cập nhật đúng bài viết
-        if form.is_valid():
-            # Lấy nội dung từ form
-            content = form.cleaned_data['Content']
-            
-            # Làm sạch nội dung trước khi lưu
-            cleaned_content = clean_content(content)
-            
-            # Lưu vào model (hoặc xử lý thêm nếu cần)
-            form.instance.Content = cleaned_content
-            form.save()
-            return redirect('change_ttgt_admin')  # hoặc chuyển đến nơi khác
-        
+
 def change_ttgt1_remove_admin(request, pk):
     if not request.user.is_authenticated:
         return redirect('login_admin')
@@ -199,7 +119,6 @@ def change_ttgt1_remove_admin(request, pk):
 
 def change_ttgt1_order_admin(request):    
     if request.method == 'POST':
-        context = {}
         id = request.POST.get('id')
         Order = request.POST.get('Order')
         try:

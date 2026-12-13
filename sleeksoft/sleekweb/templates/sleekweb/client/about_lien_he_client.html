@@ -54,21 +54,21 @@
       </div>
       {% endif %}
 
-      {% if obj.Phone_number %}
+      {% if site_obj.Phone_number %}
       <div class="contact-card">
         <div class="contact-icon"><i class="fas fa-phone"></i></div>
         <div class="contact-label">Hotline</div>
-        <div class="contact-value">{{obj.Phone_number}}</div>
-        <a href="tel:{{obj.Phone_number}}" class="contact-action">Gọi ngay <i class="fas fa-arrow-right"></i></a>
+        <div class="contact-value">{{site_obj.Phone_number}}</div>
+        <a href="tel:{{site_obj.Phone_number}}" class="contact-action">Gọi ngay <i class="fas fa-arrow-right"></i></a>
       </div>
       {% endif %}
 
-      {% if obj.Email %}
+      {% if site_obj.Email %}
       <div class="contact-card">
         <div class="contact-icon"><i class="fas fa-envelope"></i></div>
         <div class="contact-label">Email</div>
-        <div class="contact-value">{{obj.Email}}</div>
-        <a href="mailto:{{obj.Email}}" class="contact-action">Gửi email <i class="fas fa-arrow-right"></i></a>
+        <div class="contact-value">{{site_obj.Email}}</div>
+        <a href="mailto:{{site_obj.Email}}" class="contact-action">Gửi email <i class="fas fa-arrow-right"></i></a>
       </div>
       {% endif %}
 

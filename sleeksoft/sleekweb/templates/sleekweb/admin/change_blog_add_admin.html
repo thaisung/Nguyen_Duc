@@ -12,6 +12,7 @@
         </div>
     </div>
 
+    {% include 'sleekweb/admin/form_errors.html' %}
     <form method="POST" class="blog-form" enctype="multipart/form-data">
         {% csrf_token %}
         {{ form.as_p }}

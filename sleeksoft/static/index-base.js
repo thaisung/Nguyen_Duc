@@ -3,18 +3,6 @@ if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
 try { localStorage.removeItem('scrollPosition'); } catch(e) {}
 window.addEventListener('DOMContentLoaded', function(){ window.scrollTo(0, 0); });
 
-/* ── PRODUCT SIZE → PRICE UPDATE ── */
-document.addEventListener('change', function(e){
-  var sel = e.target.closest && e.target.closest('.product-card .product-select');
-  if (!sel) return;
-  var opt = sel.options[sel.selectedIndex];
-  var price = opt && opt.getAttribute('data-price');
-  var card = sel.closest('.product-card');
-  var display = card && card.querySelector('.price-display');
-  if (!display) return;
-  display.textContent = (price || '').toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-});
-
 /* ── PRODUCT SEARCH MODAL ── */
 (function(){
   const toggleBtn = document.getElementById('productSearchToggle');

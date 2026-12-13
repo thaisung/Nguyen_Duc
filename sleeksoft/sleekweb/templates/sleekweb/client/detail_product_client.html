@@ -1,4 +1,5 @@
 {% extends './base_client.html' %}
+{% load sleek_tags %}
 {% block title %}
     <title>{{obj_Product.Seo_Title}}</title>
 {% endblock %}
@@ -28,7 +29,7 @@
         "name": "Hydrinity"
     },
     "category": "Skincare > Serum",
-    "size": "{{obj_Product.list_size.all.first.Name}}",
+    "size": "{{obj_Product.sizes.0.Name}}",
     "additionalProperty": [
         {
         "@type": "PropertyValue",
@@ -45,11 +46,11 @@
         "name": "Không chứa",
         "value": "Hydroquinone, paraben, dầu khoáng, hương liệu nhân tạo"
         }
-    ]{% if obj_Product.list_size.all.last.Price %},
+    ]{% if obj_Product.last_price %},
     "offers": {
         "@type": "Offer",
         "url": "https://hydrinity.com.vn/{{obj_Product.Slug}}.html",
-        "price": {{obj_Product.list_size.all.last.Price}},
+        "price": {{obj_Product.last_price}},
         "priceCurrency": "VND",
         "seller": {
         "@type": "Organization",
@@ -82,6 +83,10 @@
     <span class="breadcrumb-sep">/</span>
     <a href="{{domain}}{% url 'slug_router' slug=obj_Product.Slug %}" class="breadcrumb-item breadcrumb-current-item">{{obj_Product.Name}}</a>
 {% endblock %}
+{% block extra_head %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0.31/dist/fancybox.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0.31/dist/fancybox.umd.js"></script>
+{% endblock %}
 {% block content %}
 
 <!-- ████ PRODUCT DETAIL ████ -->
@@ -109,16 +114,16 @@
         <p class="product-info-main__intro">{{obj_Product.Introduce|linebreaksbr}}</p>
         {% endif %}
 
-        {% if obj_Product.list_size.all.last.Price %}
+        {% if obj_Product.last_price %}
         <div class="product-info-main__price">
-          <span class="format_number">{{obj_Product.list_size.all.last.Price}}</span><span class="product-info-main__currency">đ</span>
+          <span class="format_number">{{obj_Product.last_price}}</span><span class="product-info-main__currency">đ</span>
         </div>
 
-        {% if obj_Product.list_size.all %}
+        {% if obj_Product.sizes %}
         <div class="product-sizes">
           <div class="product-sizes__label">Dung tích</div>
           <div class="product-sizes__list">
-            {% for j in obj_Product.list_size.all %}
+            {% for j in obj_Product.sizes %}
             <button type="button"
                     class="size-pill{% if forloop.last %} active{% endif %}"
                     data-price="{{j.Price}}"
@@ -144,7 +149,7 @@
               <span>Mô tả sản phẩm</span>
               <i class="fas fa-chevron-down acc-chevron"></i>
             </button>
-            <div class="acc-panel"><div class="acc-panel__inner ckeditor-content">{{obj_Product.Describe|safe}}</div></div>
+            <div class="acc-panel"><div class="acc-panel__inner ckeditor-content">{{ obj_Product.Describe|lazy_images }}</div></div>
           </div>
           {% endif %}
           {% if obj_Product.Main_ingredients %}
@@ -207,38 +212,7 @@
     </div>
     <div class="products-grid fade-up">
       {% for i in list_Product %}
-      <div class="product-card" data-href="{% url 'slug_router' slug=i.Slug %}" style="cursor:pointer">
-        <div class="product-img">
-          <a href="{% url 'slug_router' slug=i.Slug %}">
-            <img src="{% if i.Avatar %}{{i.Avatar.url}}{% endif %}" alt="{{i.Name}}" loading="lazy">
-          </a>
-        </div>
-        <div class="product-info">
-          <h3 class="product-name"><a href="{% url 'slug_router' slug=i.Slug %}">{{i.Name}}</a></h3>
-          {% if i.Title %}<p class="product-desc">{{i.Title|striptags|truncatechars:90}}</p>{% endif %}
-          <div class="product-bottom-row">
-            {% if i.list_size.all.last.Price %}
-            <div class="product-price">
-              <span class="format_number price-display">{{i.list_size.all.last.Price}}</span>đ
-            </div>
-            <div class="product-select-wrap">
-              <select class="product-select">
-                {% for j in i.list_size.all %}
-                <option data-price="{{j.Price}}" {% if forloop.last %}selected{% endif %}>{{j.Name}}</option>
-                {% endfor %}
-              </select>
-              <span class="product-select-icon">
-                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-              </span>
-            </div>
-            {% else %}
-            <a href="{% url 'about_lien_he_client' %}" class="btn-product-detail">
-              <i class="fas fa-phone-alt"></i> Liên hệ
-            </a>
-            {% endif %}
-          </div>
-        </div>
-      </div>
+      {% include 'sleekweb/client/partials/product_card.html' %}
       {% endfor %}
     </div>
   </div>
@@ -558,25 +532,6 @@
     const formatted = price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     const mainPrice = document.querySelector('.product-info-main__price .format_number');
     if (mainPrice) mainPrice.textContent = formatted;
-  });
-
-  // Related products: update price on size select
-  document.addEventListener('change', function(e){
-    const select = e.target.closest('.product-card .product-select');
-    if (!select) return;
-    const opt = select.options[select.selectedIndex];
-    const price = opt ? opt.dataset.price : '';
-    const card = select.closest('.product-card');
-    const display = card && card.querySelector('.price-display');
-    if (display) display.textContent = (price || '').toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  });
-
-  // Related products: click card to open detail
-  document.addEventListener('click', function(e){
-    const card = e.target.closest('.product-card[data-href]');
-    if (!card) return;
-    if (e.target.closest('a, select, option, button, .product-select-wrap')) return;
-    window.location.href = card.dataset.href;
   });
 
   // Trang chi tiết luôn bắt đầu từ đầu trang

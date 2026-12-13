@@ -63,7 +63,7 @@
       {% for i in list_Edit_ttgt1 %}
       <article class="news-card item all awards" data-href="{% url 'about_tin_tuc_giai_thuong_detail_client' slug=i.Slug %}" style="cursor:pointer">
         <a class="news-thumb" href="{% url 'about_tin_tuc_giai_thuong_detail_client' slug=i.Slug %}">
-          <img src="{% if i.Photo %}{{i.Photo.url}}{% endif %}" alt="{{i.Title}}">
+          <img src="{% if i.Photo %}{{i.Photo.url}}{% endif %}" alt="{{i.Title}}" loading="lazy">
         </a>
         <div class="news-body">
           <time class="news-date" datetime="{{ i.Creation_time|date:'Y-m-d' }}">{{ i.Creation_time|date:'d/m/Y' }}</time>
@@ -89,7 +89,7 @@
     </div>
     <div class="results-frame fade-up" id="resultsFrame">
       {% for i in list_image_slider_3 %}
-      <div class="results-slide {% if forloop.first %}active{% endif %}"><img src="{% if i.Photo %}{{i.Photo.url}}{% endif %}" alt="Slider-{{forloop.counter}}"></div>
+      <div class="results-slide {% if forloop.first %}active{% endif %}"><img src="{% if i.Photo %}{{i.Photo.url}}{% endif %}" alt="Slider-{{forloop.counter}}" loading="lazy"></div>
       {% endfor %}
     </div>
   </div>
@@ -238,27 +238,29 @@
 </style>
 
 <script>
-$(document).ready(function () {
-  $('.news-card.item').addClass('show');
-  $('.news-filter .tab-btn').on('click', function () {
-    var filter = $(this).data('filter');
-    $('.news-filter .tab-btn').removeClass('active');
-    $(this).addClass('active');
-    $('.news-card.item').removeClass('show');
-    if (filter === 'all') {
-      $('.news-card.item').addClass('show');
-    } else {
-      $('.news-card.item.' + filter).addClass('show');
-    }
-    var visible = $('.news-card.item.show').length;
-    $('#newsEmpty').prop('hidden', visible > 0);
-  });
+(function () {
+  var cards = document.querySelectorAll('.news-card.item');
+  var tabs = document.querySelectorAll('.news-filter .tab-btn');
+  var empty = document.getElementById('newsEmpty');
 
-  $(document).on('click', '.news-card[data-href]', function(e){
-    if ($(e.target).closest('a, button').length) return;
-    window.location.href = $(this).data('href');
+  function show(filter) {
+    var visible = 0;
+    cards.forEach(function (card) {
+      var match = card.classList.contains(filter);
+      card.classList.toggle('show', match);
+      if (match) visible++;
+    });
+    if (empty) empty.hidden = visible > 0;
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
+      show(tab.dataset.filter);
+    });
   });
-});
+  show('all');
+})();
 </script>
 
 {% endblock %}

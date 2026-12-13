@@ -1,27 +1,12 @@
-from django.db import models
-
-# Create your models here.
-# Create your models here.
-from django.db import models
 from django.contrib.auth.models import AbstractUser
-from django.utils.translation import gettext_lazy as _
-from django.db.models import Q
-from django.contrib.auth.models import AbstractBaseUser, BaseUserManager,PermissionsMixin
-
-from ckeditor_uploader.fields import RichTextUploadingField
+from django.db import models
 from django.utils.text import slugify
 
-# Create your models here.
+from ckeditor_uploader.fields import RichTextUploadingField
 
 class User(AbstractUser):
-    class Meta:
-        ordering = ["id"]
-        verbose_name_plural = "Quản lý tài khoản Đăng Nhập"
-    AbstractUser._meta.get_field('email').blank = False
     AbstractUser._meta.get_field('email').blank = False
     AbstractUser._meta.get_field('username').blank = False
-    AbstractUser._meta.get_field('username').blank = False
-    AbstractUser._meta.get_field('password').blank = False
     AbstractUser._meta.get_field('password').blank = False
     
     Avatar = models.ImageField(upload_to='user_image', default="user_image/user_empty.png", null=True,blank=True)
@@ -37,7 +22,14 @@ class User(AbstractUser):
             models.Index(fields=['Full_name']),
         ]
 
+class ProductQuerySet(models.QuerySet):
+    def for_cards(self):
+        """Dùng cho lưới sản phẩm: bỏ các cột nội dung dài, lấy sẵn size trong 1 truy vấn."""
+        return self.defer('Introduce', 'Describe', 'Main_ingredients', 'How_use').prefetch_related('list_size')
+
 class Product(models.Model):
+    objects = ProductQuerySet.as_manager()
+
     class Meta:
         ordering = ["id"]
         verbose_name_plural = "Sản phẩm"
@@ -58,17 +50,20 @@ class Product(models.Model):
     Creation_time = models.DateTimeField('Thời gian tạo',auto_now_add=True)
     Update_time = models.DateTimeField('Thời gian cập nhật',auto_now=True)
 
+    @property
+    def sizes(self):
+        """Danh sách size (không tốn thêm truy vấn nếu đã for_cards())."""
+        return list(self.list_size.all())
+
+    @property
+    def last_price(self):
+        """Giá của size cuối cùng - giá mặc định hiển thị trên thẻ sản phẩm."""
+        sizes = self.sizes
+        return sizes[-1].Price if sizes else None
+
     def save(self, *args, **kwargs):
-        if self.Slug:
-            # Kiểm tra slug người dùng nhập đã chuẩn chưa
-            normalized_slug = slugify(self.Slug)
-            if self.Slug == normalized_slug:
-                base_slug = self.Slug
-            else:
-                base_slug = normalized_slug
-        else:
-            # Không nhập slug → lấy theo Name
-            base_slug = slugify(self.Name)
+        # Không nhập slug → lấy theo Name
+        base_slug = slugify(self.Slug or self.Name)
 
         slug = base_slug
         n = 1
@@ -373,16 +368,8 @@ class BlogPost(models.Model):
     Update_time = models.DateTimeField('Thời gian cập nhật',auto_now=True)
 
     def save(self, *args, **kwargs):
-        if self.Slug:
-            # Kiểm tra slug người dùng nhập đã chuẩn chưa
-            normalized_slug = slugify(self.Slug)
-            if self.Slug == normalized_slug:
-                base_slug = self.Slug
-            else:
-                base_slug = normalized_slug
-        else:
-            # Không nhập slug → lấy theo Name
-            base_slug = slugify(self.Title)
+        # Không nhập slug → lấy theo Title
+        base_slug = slugify(self.Slug or self.Title)
 
         slug = base_slug
         n = 1
@@ -416,16 +403,8 @@ class KqlsPost(models.Model):
     Update_time = models.DateTimeField('Thời gian cập nhật',auto_now=True)
 
     def save(self, *args, **kwargs):
-        if self.Slug:
-            # Kiểm tra slug người dùng nhập đã chuẩn chưa
-            normalized_slug = slugify(self.Slug)
-            if self.Slug == normalized_slug:
-                base_slug = self.Slug
-            else:
-                base_slug = normalized_slug
-        else:
-            # Không nhập slug → lấy theo Name
-            base_slug = slugify(self.Title)
+        # Không nhập slug → lấy theo Title
+        base_slug = slugify(self.Slug or self.Title)
 
         slug = base_slug
         n = 1
@@ -448,8 +427,3 @@ class Seo_Page(models.Model):
     Name_Page = models.CharField(max_length=50, blank=True, null=True)
     Creation_time = models.DateTimeField('Thời gian tạo',auto_now_add=True)
     Update_time = models.DateTimeField('Thời gian cập nhật',auto_now=True)
-
-
-    
-
-

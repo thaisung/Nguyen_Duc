@@ -1,13 +1,22 @@
-from django.http import HttpResponse
-from django.template.loader import render_to_string
-
-# myapp/middleware.py
-
-from django.shortcuts import redirect
 import datetime
-from django.http import HttpResponse
 
 from django.http import HttpResponse, HttpResponsePermanentRedirect
+from django.shortcuts import redirect
+from django.template.loader import render_to_string
+
+
+class AdminLoginRequiredMiddleware:
+    """Chặn mọi URL /admin/... khi chưa đăng nhập (trừ trang đăng nhập/đăng xuất)."""
+    PUBLIC_PATHS = ('/admin/login', '/admin/logout')
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        path = request.path_info
+        if path.startswith('/admin/') and path not in self.PUBLIC_PATHS and not request.user.is_authenticated:
+            return redirect('login_admin')
+        return self.get_response(request)
 
 class BlockAfterDateMiddleware:
     def __init__(self, get_response):

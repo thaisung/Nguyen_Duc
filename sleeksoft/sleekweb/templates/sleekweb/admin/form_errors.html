@@ -1,0 +1,18 @@
+{% if form.errors %}
+<div class="ap-form-errors" role="alert" style="margin-bottom:18px; padding:14px 18px; border:1px solid #f5b5b5; border-left:4px solid #dc2626; border-radius:8px; background:#fef2f2; color:#991b1b;">
+    <strong>Chưa lưu được, vui lòng sửa các mục sau rồi bấm lưu lại:</strong>
+    <ul style="margin:8px 0 0 18px; list-style:disc;">
+        {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+        {% for field in form %}{% for error in field.errors %}<li><b>{{ field.label }}</b>: {{ error }}</li>{% endfor %}{% endfor %}
+    </ul>
+    {% if request.FILES %}<div style="margin-top:8px;">Nội dung đã nhập vẫn được giữ, riêng <b>ảnh cần chọn lại</b> (trình duyệt không cho giữ file).</div>{% endif %}
+</div>
+<script>
+    // Trang quản trị tự cuộn về vị trí cũ -> kéo lại lên khung lỗi để người dùng thấy ngay
+    window.addEventListener('load', function () {
+        setTimeout(function () {
+            document.querySelector('.ap-form-errors').scrollIntoView({ block: 'center', behavior: 'instant' });
+        }, 100);
+    });
+</script>
+{% endif %}

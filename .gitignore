@@ -1,2 +1,4 @@
-﻿sleeksoft/.env
+sleeksoft/.env
 sleeksoft/upload/
+__pycache__/
+*.pyc

@@ -675,15 +675,11 @@ nav { display:flex; align-items:center; gap:32px; }
 .cat-card::before {
   content:''; position:absolute; inset:0;
   background:linear-gradient(180deg, rgba(15,35,64,.05) 0%, rgba(15,35,64,.45) 100%);
-  z-index:0; pointer-events:none; transition:var(--ease);
+  z-index:1; pointer-events:none; transition:var(--ease);
 }
 .cat-card:hover { transform:translateY(-6px); }
 .cat-card:hover::before { background:linear-gradient(180deg, rgba(15,35,64,.1) 0%, rgba(15,35,64,.55) 100%); }
-.cat-theme-1 { background:url('photo/DM1.jpg') center/cover no-repeat; }
-.cat-theme-2 { background:url('photo/DM2.jpg') center/cover no-repeat; }
-.cat-theme-3 { background:url('photo/DM3.webp') center/cover no-repeat; }
-.cat-theme-4 { background:url('photo/DM4.jpg') center/cover no-repeat; }
-.cat-theme-5 { background:url('photo/DM5.png') center/cover no-repeat; }
+.cat-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
 .cat-icon-wrap {
   position:relative; z-index:2;
   width:44px; height:44px; border-radius:var(--r-sm);

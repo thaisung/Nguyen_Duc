@@ -1,97 +1,17 @@
-from ...models import *
-
 from django.shortcuts import render
-from django.views.decorators.csrf import csrf_exempt
-from django.shortcuts import get_list_or_404, get_object_or_404
-from django.core.paginator import Paginator
+from django.views.decorators.http import require_safe
+
+from ...models import Edit_kqls, Edit_nckh
+from .common import get_single
 
 
-from django.http import HttpResponse
-import requests
-import time
-
-from django.db import models
-from django.utils import timezone
-
-import os
-
-from datetime import datetime
-
-from django.shortcuts import redirect
-from django.contrib.auth.hashers import make_password
-from django.contrib.auth import authenticate, login, logout
-
-from django.contrib.postgres.search import TrigramSimilarity
-from django.db.models import Q
-from django.shortcuts import render, redirect, reverse
-from django.contrib.auth import authenticate, login
-from django.contrib.auth import logout
-from datetime import datetime
-from django.contrib import messages
-import random
-import string
-from django.contrib.auth import update_session_auth_hash
-from datetime import datetime, timedelta
-from django.utils.timezone import make_aware
-
-# from PIL import Image, ImageDraw, ImageFont
-import requests
-from io import BytesIO
-
-import random
-import string
-
-import base64
-
-import time
-from django.http import JsonResponse
-
-import re
-import json
-
-from django.conf import settings
-from django.db.models import Q
-
-import datetime
-
-import json
-from django.http import JsonResponse
-from django.views.decorators.csrf import csrf_exempt
-
-
-import base64
-
-from django.core.mail import send_mail
-from django.forms.models import model_to_dict
-from django.core.mail import send_mail,EmailMessage
-
-
-
-    
+@require_safe
 def nav_nghien_cuu_lam_san(request):
-    if request.method == 'GET':
-        context = {}
-        context['domain'] = settings.DOMAIN
-        try:
-            context['obj'] = Website.objects.get(Count=1)
-        except:
-            context['obj'] = {}
-        # try:
-        #     context['obj1'] = Edit_ncls.objects.get(Count=1)
-        # except:
-        #     context['obj1'] = {}
-        try:
-            context['obj1'] = Edit_nckh.objects.get(Count=1)
-        except:
-            context['obj1'] = {}
-        try:
-            context['obj2'] = Edit_kqls.objects.get(Count=1)
-        except:
-            context['obj2'] = {}
-        context['list_Product'] = Product.objects.all()
-
-        context['obj_Seo_Page'] = {"Seo_Title": "Nghiên cứu lâm sàn", "Seo_Description": "Trang web về nghiên cứu khoa học vè kết quả lâm sàn"}
-
-        # print('context:',context)
-        return render(request, 'sleekweb/client/nav_nghien_cuu_lam_san.html', context, status=200)
-    
+    return render(request, 'sleekweb/client/nav_nghien_cuu_lam_san.html', {
+        'obj1': get_single(Edit_nckh),
+        'obj2': get_single(Edit_kqls),
+        'obj_Seo_Page': {
+            'Seo_Title': 'Nghiên cứu lâm sàn',
+            'Seo_Description': 'Trang web về nghiên cứu khoa học vè kết quả lâm sàn',
+        },
+    })

@@ -3,13 +3,9 @@
 <html lang="vi">
 <head>
 
-    <link rel="stylesheet" href="{% static 'index.css' %}?v=31">
+    <link rel="stylesheet" href="{% static 'index.css' %}?v=32">
     <script defer src="{% static 'index.js' %}?v=13"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+    {% include 'sleekweb/client/partials/head_assets.html' %}
 
     <!-- 1. Thẻ charset, viewport, title -->
     <meta http-equiv="content-Type" content="text/html; charset=utf-8" />
@@ -32,203 +28,15 @@
     {% if obj_Product or obj_Blog or obj_Kqls_post %}
         {% block Schema %}{% endblock %}
     {% else %}
-        <script type="application/ld+json">
-        {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-            "@type": "WebSite",
-            "@id": "https://hydrinity.com.vn/#website",
-            "url": "https://hydrinity.com.vn/",
-            "name": "Hydrinity Việt Nam",
-            "publisher": {
-                "@id": "https://hydrinity.com.vn/#organization"
-            },
-            "inLanguage": "vi-VN"
-            },
-            {
-            "@type": "Organization",
-            "@id": "https://hydrinity.com.vn/#organization",
-            "name": "Hydrinity Việt Nam",
-            "alternateName": [
-                "Hydrinity Skin Science",
-                "Hydrinity Vietnam"
-            ],
-            "legalName": "CÔNG TY TNHH COSBEAUTY",
-            "url": "https://hydrinity.com.vn/",
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://hydrinity.com.vn/upload/Change_Website/LOGO_-_HYDRINITY_-_B.png"
-            },
-            "image": "https://hydrinity.com.vn/upload/Change_Website/LOGO_-_HYDRINITY_-_B.png",
-            "email": "cosbeautyvietnam@gmail.com",
-            "telephone": "+84982762783",
-            "taxID": "0317577011",
-            "sameAs": [
-                "https://www.facebook.com/hydrinityvietnam",
-                "https://www.instagram.com/hydrinityvietnam/",
-                "https://shopee.vn/cosbeautyvietnam_official?entryPoint=ShopBySearch&searchKeyword=cosbeauty+vietnam"
-            ],
-            "contactPoint": [
-                {
-                "@type": "ContactPoint",
-                "contactType": "customer service",
-                "telephone": "+84982762783",
-                "email": "cosbeautyvietnam@gmail.com",
-                "areaServed": "VN"
-                }
-            ]
-            },
-            {
-            "@type": "HealthAndBeautyBusiness",
-            "@id": "https://hydrinity.com.vn/#localbusiness",
-            "name": "Hydrinity Việt Nam",
-            "url": "https://hydrinity.com.vn/",
-            "mainEntityOfPage": "https://hydrinity.com.vn/",
-            "logo": "https://hydrinity.com.vn/upload/Change_Website/LOGO_-_HYDRINITY_-_B.png",
-            "image": "https://hydrinity.com.vn/upload/Change_Website/LOGO_-_HYDRINITY_-_B.png",
-            "telephone": "+84982762783",
-            "email": "cosbeautyvietnam@gmail.com",
-            "priceRange": "$$",
-            "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "04 Senic Valley 2, MD4-4, Tân Mỹ",
-                "addressLocality": "Hồ Chí Minh",
-                "addressRegion": "Hồ Chí Minh",
-                "postalCode": "700000",
-                "addressCountry": "VN"
-            },
-            "openingHoursSpecification": [
-                {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": [
-                    "Monday",
-                    "Tuesday",
-                    "Wednesday",
-                    "Thursday",
-                    "Friday",
-                    "Saturday"
-                ],
-                "opens": "09:00",
-                "closes": "18:00"
-                },
-                {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": "Sunday",
-                "opens": "00:00",
-                "closes": "00:00"
-                }
-            ],
-            "areaServed": "VN",
-            "currenciesAccepted": "VND",
-            "paymentAccepted": "Cash, Bank Transfer, Credit Card",
-            "sameAs": [
-                "https://www.facebook.com/hydrinityvietnam",
-                "https://www.instagram.com/hydrinityvietnam/",
-                "https://shopee.vn/cosbeautyvietnam_official?entryPoint=ShopBySearch&searchKeyword=cosbeauty+vietnam"
-            ],
-            "parentOrganization": {
-                "@id": "https://hydrinity.com.vn/#organization"
-            }
-            }
-        ]
-        }
-        </script>
+        {% include 'sleekweb/client/partials/schema.html' %}
     {% endif %}
 
     <!-- 4. Open Graph tags (Facebook, Zalo...) -->
     {% block meta_tag %}{% endblock %}
 
-    <!-- 5. Phần còn lại -->
-
-    <!-- Meta Pixel Code -->
-    <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '307459425079583');
-    fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=307459425079583&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- End Meta Pixel Code -->
-
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-4191J1Z373');
-    </script>
+    {% include 'sleekweb/client/partials/tracking.html' %}
 
 
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <!-- Swiper CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-    <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-
-    <script>
-        function formatNumber(num) {
-            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-        }
-        $(document).ready(function() {
-            function formatNumberWithDot(num) {
-                return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-            }
-        
-            $('.format_number').each(function() {
-                var originalNumber = $(this).text().trim();
-                var formattedNumber = formatNumberWithDot(originalNumber);
-                $(this).text(formattedNumber);
-            });
-        });
-      </script>
-
-    <script>
-        $(document).ready(function(){
-            $('.product-item .size-option').on('click', function() {
-          var name = $(this).data('name');
-          var price = $(this).data('price');
-
-          var parent = $(this).closest('.product-item');
-
-          // Cập nhật tên size
-          parent.find('.name-display').text(name);
-
-          // Cập nhật giá có format số
-          parent.find('.price-display').text(formatNumber(price));
-        });
-
-            // V2 product-card: đồng bộ giá khi đổi option trong select
-            $(document).on('change', '.product-card .product-select', function(){
-                var $opt = $(this).find('option:selected');
-                var price = $opt.val();
-                var $card = $(this).closest('.product-card');
-                if (price) {
-                    $card.find('.price-display').text(formatNumber(price));
-                }
-            });
-
-            // Bấm vào thẻ sản phẩm sẽ sang trang chi tiết (trừ select/link/button bên trong)
-            $(document).on('click', '.product-card[data-href]', function(e){
-                if ($(e.target).closest('a, select, option, button, .product-select-wrap').length) return;
-                window.location.href = $(this).data('href');
-            });
-        });
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.css" />
-    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.js"></script>
 
 </head>
 
@@ -239,7 +47,7 @@
   <div class="container">
     <div class="header-inner">
       <a href="/" class="logo">
-        <div class="logo-icon"><img src="{% if site_obj.Logo %}{{domain}}{{site_obj.Logo.url}}{% elif obj.Logo %}{{domain}}{{obj.Logo.url}}{% else %}{{domain}}/upload/website/logo.png{% endif %}" alt="HYDRINITY"></div>
+        <div class="logo-icon"><img src="{% if site_obj.Logo %}{{domain}}{{site_obj.Logo.url}}{% else %}{{domain}}/upload/website/logo.png{% endif %}" alt="HYDRINITY"></div>
         <div class="logo-wordmark">
           <div class="logo-name">HYDRINITY</div>
           <div class="logo-sub">ACCELERATED SKIN SCIENCE</div>
@@ -272,9 +80,9 @@
         <button type="button" class="hdr-icon" id="productSearchToggle" title="Tìm kiếm" aria-label="Tìm kiếm sản phẩm">
           <i class="fas fa-magnifying-glass"></i>
         </button>
-        <a href="tel:{{obj.Phone_number}}" class="phone-btn"
+        <a href="tel:{{site_obj.Phone_number}}" class="phone-btn"
           {% if request.user.is_superuser %}ondblclick="window.location.href='{% url 'login_admin' %}'"{% endif %}>
-          <i class="fas fa-phone"></i> {{obj.Phone_number}}
+          <i class="fas fa-phone"></i> {{site_obj.Phone_number}}
         </a>
         <button class="mobile-menu" id="mobileMenu"><i class="fas fa-bars"></i></button>
       </div>
@@ -288,7 +96,7 @@
   <div class="mobile-nav-panel">
     <div class="mobile-nav-top">
       <a href="/" class="logo">
-        <div class="logo-icon"><img src="{% if site_obj.Logo %}{{domain}}{{site_obj.Logo.url}}{% elif obj.Logo %}{{domain}}{{obj.Logo.url}}{% else %}{{domain}}/upload/website/logo.png{% endif %}" alt="HYDRINITY" style="width:22px"></div>
+        <div class="logo-icon"><img src="{% if site_obj.Logo %}{{domain}}{{site_obj.Logo.url}}{% else %}{{domain}}/upload/website/logo.png{% endif %}" alt="HYDRINITY" style="width:22px"></div>
         <div class="logo-wordmark">
           <div class="logo-name" style="color:var(--navy);font-size:18px">HYDRINITY</div>
           <div class="logo-sub" style="color:var(--gold)">ACCELERATED SKIN SCIENCE</div>
@@ -323,7 +131,7 @@
       </li>
       <li><a href="{{domain}}{% url 'nav_nghien_cuu_lam_san' %}"><i class="fas fa-flask"></i> Nghiên cứu lâm sàng</a></li>
     </ul>
-    <a href="tel:{{obj.Phone_number}}" class="mobile-nav-phone"><i class="fas fa-phone"></i> {{obj.Phone_number}}</a>
+    <a href="tel:{{site_obj.Phone_number}}" class="mobile-nav-phone"><i class="fas fa-phone"></i> {{site_obj.Phone_number}}</a>
   </div>
 </div>
 
@@ -386,11 +194,6 @@
       <a href="#about" class="btn btn-outline">Tìm Hiểu Thêm <i class="fas fa-arrow-right"></i></a>
     </div>
   </div>
-  <!-- <div class="hero-stats fade-up">
-    <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Sản phẩm</div></div>
-    <div class="stat"><div class="stat-num">10K+</div><div class="stat-label">Khách hàng</div></div>
-    <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Năm kinh nghiệm</div></div>
-  </div> -->
 </section>
 
 <!-- ████ FEATURES BAR ████ -->
@@ -423,7 +226,7 @@
     <div class="mid-slider-frame fade-up" id="midSlider">
       {% for i in list_image_slider_1 %}
       <div class="mid-slide{% if forloop.first %} active{% endif %}">
-        <img src="{% if i.Photo %}{{domain}}{{i.Photo.url}}{% endif %}" alt="HYDRINITY slide {{ forloop.counter }}">
+        <img src="{% if i.Photo %}{{domain}}{{i.Photo.url}}{% endif %}" alt="HYDRINITY slide {{ forloop.counter }}"{% if not forloop.first %} loading="lazy"{% endif %}>
       </div>
       {% endfor %}
       <div class="slider-dots" id="midDots">
@@ -443,23 +246,28 @@
       <h2 class="newyork-title">Nội Dung Nổi Bật</h2>
     </div>
     <div class="categories-grid fade-up">
-      <a class="cat-card" style="background-image:url('{{domain}}/upload/NDNB/DM1.webp');background-size:cover;background-position:center;" href="{{domain}}{% url 'about_ve_chung_toi_client' %}" aria-label="Giới thiệu">
+      <a class="cat-card" href="{{domain}}{% url 'about_ve_chung_toi_client' %}" aria-label="Giới thiệu">
+        <img class="cat-bg" src="{{domain}}/upload/NDNB/DM1.webp" alt="" loading="lazy">
         <div class="cat-icon-wrap" aria-hidden="true"><i class="fas fa-circle-info"></i></div>
         <div class="cat-content"><span class="cat-main-link">Giới thiệu</span></div>
       </a>
-      <a class="cat-card" style="background-image:url('{{domain}}/upload/NDNB/DM2.webp');background-size:cover;background-position:center;" href="{{domain}}{% url 'nav_products_client' %}" aria-label="Sản phẩm">
+      <a class="cat-card" href="{{domain}}{% url 'nav_products_client' %}" aria-label="Sản phẩm">
+        <img class="cat-bg" src="{{domain}}/upload/NDNB/DM2.webp" alt="" loading="lazy">
         <div class="cat-icon-wrap" aria-hidden="true"><i class="fas fa-bag-shopping"></i></div>
         <div class="cat-content"><span class="cat-main-link">Sản phẩm</span></div>
       </a>
-      <a class="cat-card" style="background-image:url('{{domain}}/upload/NDNB/DM3.webp');background-size:cover;background-position:center;" href="{{domain}}{% url 'nav_blog_client' %}" aria-label="Blog">
+      <a class="cat-card" href="{{domain}}{% url 'nav_blog_client' %}" aria-label="Blog">
+        <img class="cat-bg" src="{{domain}}/upload/NDNB/DM3.webp" alt="" loading="lazy">
         <div class="cat-icon-wrap" aria-hidden="true"><i class="fas fa-book-open"></i></div>
         <div class="cat-content"><span class="cat-main-link">Blog</span></div>
       </a>
-      <a class="cat-card" style="background-image:url('{{domain}}/upload/NDNB/DM4.webp');background-size:cover;background-position:center;" href="{{domain}}{% url 'select_kvmb_client' %}" aria-label="Danh sách đối tác">
+      <a class="cat-card" href="{{domain}}{% url 'select_kvmb_client' %}" aria-label="Danh sách đối tác">
+        <img class="cat-bg" src="{{domain}}/upload/NDNB/DM4.webp" alt="" loading="lazy">
         <div class="cat-icon-wrap" aria-hidden="true"><i class="fas fa-handshake"></i></div>
         <div class="cat-content"><span class="cat-main-link">Danh sách đối tác</span></div>
       </a>
-      <a class="cat-card" style="background-image:url('{{domain}}/upload/NDNB/DM5.webp');background-size:cover;background-position:center;" href="{{domain}}{% url 'nav_nghien_cuu_lam_san' %}" aria-label="Nghiên cứu lâm sàng">
+      <a class="cat-card" href="{{domain}}{% url 'nav_nghien_cuu_lam_san' %}" aria-label="Nghiên cứu lâm sàng">
+        <img class="cat-bg" src="{{domain}}/upload/NDNB/DM5.webp" alt="" loading="lazy">
         <div class="cat-icon-wrap" aria-hidden="true"><i class="fas fa-flask"></i></div>
         <div class="cat-content"><span class="cat-main-link">Nghiên cứu lâm sàng</span></div>
       </a>
@@ -479,7 +287,7 @@
         <div class="mid-strip-track" id="midStripTrack">
           {% for i in list_image_slider_2 %}
           <div class="mid-strip-card">
-            <img src="{% if i.Photo %}{{domain}}{{i.Photo.url}}{% endif %}" alt="HYDRINITY strip {{ forloop.counter }}">
+            <img src="{% if i.Photo %}{{domain}}{{i.Photo.url}}{% endif %}" alt="HYDRINITY strip {{ forloop.counter }}" loading="lazy">
           </div>
           {% endfor %}
         </div>
@@ -509,47 +317,7 @@
          href="{{domain}}{% url 'tab_regimens_client' %}">Regimens</a>
     </div>
     <div class="products-grid fade-up">
-      {% block content %}
-      {% for i in list_Product %}
-      <div class="product-card" data-cat="all" data-href="{% url 'slug_router' slug=i.Slug %}" style="cursor:pointer">
-        <div class="product-img">
-          <a href="{{domain}}{% url 'slug_router' slug=i.Slug %}">
-            <img src="{% if i.Avatar %}{{i.Avatar.url}}{% endif %}" alt="{{ i.Name }}">
-          </a>
-        </div>
-        <div class="product-info">
-          <h3 class="product-name">
-            <a href="{% url 'slug_router' slug=i.Slug %}">{{ i.Name }}</a>
-          </h3>
-          {% if i.Introduce %}
-          <p class="product-desc">{{ i.Introduce|truncatechars:120 }}</p>
-          {% endif %}
-          <div class="product-bottom-row">
-            {% if i.list_size.all.last.Price %}
-            <div class="product-price">
-              <span class="format_number price-display">{{ i.list_size.all.last.Price }}</span>đ
-            </div>
-            <div class="product-select-wrap">
-              <select class="product-select">
-                {% for j in i.list_size.all %}
-                <option value="{{ j.Price }}" data-name="{{ j.Name }}"
-                  {% if forloop.last %}selected{% endif %}>{{ j.Name }}</option>
-                {% endfor %}
-              </select>
-              <span class="product-select-icon">
-                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-              </span>
-            </div>
-            {% else %}
-            <a href="{% url 'about_lien_he_client' %}" class="btn-product-detail">
-              <i class="fas fa-phone-alt"></i> Liên hệ
-            </a>
-            {% endif %}
-          </div>
-        </div>
-      </div>
-      {% endfor %}
-      {% endblock %}
+      {% block content %}{% endblock %}
     </div>
   </div>
 </section>
@@ -563,11 +331,11 @@
       <p><span class="products-copy-prefix">Cập nhật xu hướng,</span> <span class="products-copy-suffix">tips hữu ích và kiến thức khoa học về chăm sóc da</span></p>
     </div>
     <div class="blog-grid fade-up">
-      {% for b in list_BlogPost|slice:":3" %}
+      {% for b in list_BlogPost %}
       <article class="blog-card">
         <div class="blog-img">
           <a href="{% url 'slug_router' slug=b.Slug %}">
-            <img src="{% if b.Avatar %}{{b.Avatar.url}}{% endif %}" alt="{{ b.Title }}">
+            <img src="{% if b.Avatar %}{{b.Avatar.url}}{% endif %}" alt="{{ b.Title }}" loading="lazy">
           </a>
         </div>
         <div class="blog-body">
@@ -599,7 +367,7 @@
     <div class="results-frame fade-up" id="resultsFrame">
       {% for i in list_image_slider_3 %}
       <div class="results-slide{% if forloop.first %} active{% endif %}">
-        <img src="{% if i.Photo %}{{domain}}{{i.Photo.url}}{% endif %}" alt="Kết quả lâm sàng {{ forloop.counter }}">
+        <img src="{% if i.Photo %}{{domain}}{{i.Photo.url}}{% endif %}" alt="Kết quả lâm sàng {{ forloop.counter }}" loading="lazy">
       </div>
       {% endfor %}
       <div class="slider-dots" id="resultsDots">
@@ -616,7 +384,7 @@
   <div class="container">
     <div class="about-grid fade-up">
       <div class="about-img">
-        <img src="{{domain}}/upload/NDNB/vct.webp" alt="Đội ngũ nghiên cứu HYDRINITY">
+        <img src="{{domain}}/upload/NDNB/vct.webp" alt="Đội ngũ nghiên cứu HYDRINITY" loading="lazy">
         <div class="about-float"><div class="num">15+</div><div class="lbl">Năm kinh nghiệm</div></div>
       </div>
       <div class="about-content">
@@ -636,142 +404,12 @@
   </div>
 </section>
 
-<!-- ████ TESTIMONIALS ████ -->
-<section class="testimonials" id="testimonials">
-  <div class="container">
-    <div class="section-header fade-up">
-      <span class="section-tag">Đánh giá</span>
-      <h2>Khách Hàng Nói Gì Về HYDRINITY</h2>
-      <p>Phản hồi từ khách hàng, sau khi trải nghiệm liệu trình chăm sóc da từ HYDRINITY</p>
-    </div>
-    <div class="test-grid fade-up">
-      <div class="test-card">
-        <div class="test-stars">★★★★★</div>
-        <p class="test-text">"Serum cấp ẩm thấm nhanh, da mình mềm mịn thấy rõ chỉ sau vài ngày. Trang điểm cũng ăn nền hơn hẳn."</p>
-        <div class="test-author">
-          <div class="test-avatar">M</div>
-          <div><div class="test-name">Mai Anh</div><div class="test-loc">TP. Hồ Chí Minh</div></div>
-        </div>
-      </div>
-      <div class="test-card">
-        <div class="test-stars">★★★★★</div>
-        <p class="test-text">"Da nhạy cảm của mình rất dễ kích ứng nhưng dùng bộ phục hồi của HYDRINITY lại dịu hẳn, không còn đỏ rát."</p>
-        <div class="test-author">
-          <div class="test-avatar">L</div>
-          <div><div class="test-name">Lan Phương</div><div class="test-loc">Hà Nội</div></div>
-        </div>
-      </div>
-      <div class="test-card">
-        <div class="test-stars">★★★★★</div>
-        <p class="test-text">"Sau liệu trình peel, mình dùng gel phục hồi theo tư vấn và da ổn định nhanh. Thành phần rõ ràng, rất yên tâm."</p>
-        <div class="test-author">
-          <div class="test-avatar">H</div>
-          <div><div class="test-name">Hoàng Anh</div><div class="test-loc">Đà Nẵng</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ████ CTA ████ -->
-<section class="cta-section" id="contact">
-  <div class="container fade-up">
-    <h2>Tin Tức Mới Nhất Của HYDRINITY</h2>
-    <p>Đăng ký nhận bản tin để cập nhật kiến thức chăm sóc da và ưu đãi độc quyền từ HYDRINITY.</p>
-    <form class="cta-form" id="signupEmailForm" novalidate>
-      {% csrf_token %}
-      <input type="email" id="signupEmailInput" name="email" placeholder="Nhập email của bạn..." required autocomplete="email">
-      <button type="submit" id="signupEmailBtn">Đăng ký</button>
-    </form>
-    <p class="cta-msg" id="signupEmailMsg" aria-live="polite"></p>
-  </div>
-</section>
+{% include 'sleekweb/client/partials/testimonials_signup.html' %}
 
 </main>
 
-<!-- ████ FOOTER ████ -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="/" class="logo">
-          <div class="logo-icon"><img src="{% if site_obj.Logo %}{{domain}}{{site_obj.Logo.url}}{% elif obj.Logo %}{{domain}}{{obj.Logo.url}}{% else %}{{domain}}/upload/website/logo.png{% endif %}" alt="HYDRINITY" style="width:26px"></div>
-          <div class="logo-wordmark">
-            <div class="logo-name" style="color:#fff;font-size:19px">HYDRINITY</div>
-            <div class="logo-sub" style="color:var(--gold-pale)">ACCELERATED SKIN SCIENCE</div>
-          </div>
-        </a>
-        <p>Thương hiệu chăm sóc da cao cấp từ Hoa Kỳ với công nghệ PPM6 và Hyaluronic Acid siêu tinh khiết độc quyền.</p>
-        <div style="margin-top:18px">
-          <a href="http://online.gov.vn/Home/WebDetails/138503?AspxAutoDetectCookieSupport=1" target="_blank" rel="noopener noreferrer">
-            <img alt="Bộ công thương" src="{{domain}}/upload/NDNB/bo-cong-thuong.webp" style="width:175px;opacity:.82">
-          </a>
-        </div>
-      </div>
-      <div>
-        <h3>Danh mục</h3>
-        <ul class="footer-links">
-          <li><a href="{{domain}}{% url 'nav_products_client' %}">Sản phẩm</a></li>
-          <li><a href="{{domain}}{% url 'link_nghien_cuu_khoa_hoc_client' %}">Nghiên cứu khoa học</a></li>
-          <li><a href="{{domain}}{% url 'link_ket_qua_lam_san_client' %}">Kết quả lâm sàng</a></li>
-          <li><a href="{{domain}}{% url 'nav_blog_client' %}">Infinity Blog</a></li>
-          <li><a href="{{domain}}{% url 'about_tam_nhin_va_su_menh_client' %}">Tầm nhìn và sứ mệnh</a></li>
-          <li><a href="{{domain}}{% url 'about_tin_tuc_giai_thuong_client' %}">Tin tức & Giải thưởng</a></li>
-        </ul>
-      </div>
-      <div class="footer-contact">
-        <h3>Liên hệ Hydrinity</h3>
-        <p><i class="fas fa-map-marker-alt"></i> C1.04 Senic Valley 2 (MD4-4), phường Tân Phú, Quận 7, TPHCM</p>
-        <p><i class="fas fa-phone"></i> {{obj.Phone_number}}</p>
-        <p><i class="fas fa-envelope"></i> {{obj.Email}}</p>
-        <p><i class="fas fa-clock"></i> 8:00 – 21:00 (T2 – CN)</p>
-      </div>
-      <div class="footer-contact">
-        <h3>Công ty TNHH Cosbeauty</h3>
-        <p><i class="fas fa-map-marker-alt"></i> Số 9 đường Nội khu Mỹ Phước, Phường Tân Hưng, TP. Hồ Chí Minh</p>
-        <p><i class="fas fa-phone"></i> 0982 762 783</p>
-        <p><i class="fas fa-envelope"></i> cosbeautyvietnam@gmail.com</p>
-        <p><i class="fas fa-receipt"></i> MST: 0317577011</p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Hydrinity Skin Science. All rights reserved.</span>
-      <div class="social-links">
-        <a href="https://www.facebook.com/hydrinityvietnam" target="_blank" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://www.instagram.com/hydrinityvietnam/" target="_blank" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="#" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
-        <a href="#" class="social-link" title="TikTok"><i class="fab fa-tiktok"></i></a>
-      </div>
-    </div>
-  </div>
-</footer>
+{% include 'sleekweb/client/partials/footer.html' %}
 
-<!-- ████ FLOATING CONTACT ████ -->
-<div class="floating-contact" aria-label="Liên hệ nhanh">
-  <a href="https://www.facebook.com/hydrinityvietnam" target="_blank" rel="noopener noreferrer" class="floating-btn facebook" title="Facebook">
-    <i class="fab fa-facebook-f"></i>
-  </a>
-  <a href="https://www.instagram.com/hydrinityvietnam/" target="_blank" rel="noopener noreferrer" class="floating-btn instagram" title="Instagram">
-    <i class="fab fa-instagram"></i>
-  </a>
-  <a href="https://shopee.vn/cosbeautyvietnam_official?entryPoint=ShopBySearch&searchKeyword=cosbeauty%20vietnam" target="_blank" rel="noopener noreferrer" class="floating-btn shopee" title="Shopee">
-    <span class="shopee-mark" aria-hidden="true">
-      <svg viewBox="0 0 109.59 122.88" role="img"><path fill="currentColor" d="M74.98,91.98C76.15,82.36,69.96,76.22,53.6,71c-7.92-2.7-11.66-6.24-11.57-11.12 c0.33-5.4,5.36-9.34,12.04-9.47c4.63,0.09,9.77,1.22,14.76,4.56c0.59,0.37,1.01,0.32,1.35-0.2c0.46-0.74,1.61-2.53,2-3.17 c0.26-0.42,0.31-0.96-0.35-1.44c-0.95-0.7-3.6-2.13-5.03-2.72c-3.88-1.62-8.23-2.64-12.86-2.63c-9.77,0.04-17.47,6.22-18.12,14.47 c-0.42,5.95,2.53,10.79,8.86,14.47c1.34,0.78,8.6,3.67,11.49,4.57c9.08,2.83,13.8,7.9,12.69,13.81c-1.01,5.36-6.65,8.83-14.43,8.93 c-6.17-0.24-11.71-2.75-16.02-6.1c-0.11-0.08-0.65-0.5-0.72-0.56c-0.53-0.42-1.11-0.39-1.47,0.15c-0.26,0.4-1.92,2.8-2.34,3.43 c-0.39,0.55-0.18,0.86,0.23,1.2c1.8,1.5,4.18,3.14,5.81,3.97c4.47,2.28,9.32,3.53,14.48,3.72c3.32,0.22,7.5-0.49,10.63-1.81 C70.63,102.67,74.25,97.92,74.98,91.98L74.98,91.98z M54.79,7.18c-10.59,0-19.22,9.98-19.62,22.47h39.25 C74.01,17.16,65.38,7.18,54.79,7.18L54.79,7.18z M94.99,122.88l-0.41,0l-80.82-0.01h0c-5.5-0.21-9.54-4.66-10.09-10.19l-0.05-1 l-3.61-79.5v0C0,32.12,0,32.06,0,32c0-1.28,1.03-2.33,2.3-2.35l0,0h25.48C28.41,13.15,40.26,0,54.79,0s26.39,13.15,27.01,29.65 h25.4h0.04c1.3,0,2.35,1.05,2.35,2.35c0,0.04,0,0.08,0,0.12v0l-3.96,79.81l-0.04,0.68C105.12,118.21,100.59,122.73,94.99,122.88L94.99,122.88z"/></svg>
-    </span>
-  </a>
-  <div class="floating-call-wrap">
-    <span class="call-tooltip">{{obj.Phone_number}}</span>
-    <a href="tel:{{obj.Phone_number}}" class="floating-btn call" title="Gọi ngay">
-      <i class="fas fa-phone"></i>
-    </a>
-  </div>
-</div>
-
-<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-  <i class="fas fa-arrow-up"></i>
-</button>
-
-<script src="index.js"></script>
 <script>
   (function(){
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';

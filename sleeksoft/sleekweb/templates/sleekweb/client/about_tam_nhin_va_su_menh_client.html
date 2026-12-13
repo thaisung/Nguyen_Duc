@@ -54,7 +54,7 @@
       {% for i in list_Edit_tnsm1 %}
       <div class="pillar-card">
         <div class="pillar-icon-lg">
-          <img src="{% if i.Photo %}{{i.Photo.url}}{% endif %}" alt="{{i.Title}}">
+          <img src="{% if i.Photo %}{{i.Photo.url}}{% endif %}" alt="{{i.Title}}" loading="lazy">
         </div>
         <h3 class="pillar-title">{{i.Title|safe}}</h3>
         <div class="pillar-desc">{{i.Content|safe}}</div>
@@ -71,7 +71,7 @@
     <div class="vision-manifesto-box">
       {% if obj1.Photo2 %}
       <div class="vision-manifesto-img">
-        <img src="{{obj1.Photo2.url}}" alt="{{obj1.Title2}}">
+        <img src="{{obj1.Photo2.url}}" alt="{{obj1.Title2}}" loading="lazy">
       </div>
       {% endif %}
       <div class="vision-manifesto-body">
@@ -94,7 +94,7 @@
     </div>
     <div class="results-frame fade-up" id="resultsFrame">
       {% for i in list_image_slider_3 %}
-      <div class="results-slide {% if forloop.first %}active{% endif %}"><img src="{% if i.Photo %}{{i.Photo.url}}{% endif %}" alt="Slider-{{forloop.counter}}"></div>
+      <div class="results-slide {% if forloop.first %}active{% endif %}"><img src="{% if i.Photo %}{{i.Photo.url}}{% endif %}" alt="Slider-{{forloop.counter}}" loading="lazy"></div>
       {% endfor %}
     </div>
   </div>
@@ -111,40 +111,7 @@
     </div>
     <div class="products-grid fade-up">
       {% for i in list_Product %}
-      <div class="product-card" data-href="{% url 'slug_router' slug=i.Slug %}" style="cursor:pointer">
-        <div class="product-img">
-          <a href="{% url 'slug_router' slug=i.Slug %}">
-            <img src="{% if i.Avatar %}{{i.Avatar.url}}{% endif %}" alt="{{i.Name}}">
-          </a>
-        </div>
-        <div class="product-info">
-          <h3 class="product-name">
-            <a href="{% url 'slug_router' slug=i.Slug %}">{{i.Name}}</a>
-          </h3>
-          <p class="product-desc">{{i.Title|striptags|truncatechars:90}}</p>
-          <div class="product-bottom-row">
-            {% if i.list_size.all.last.Price %}
-            <div class="product-price">
-              <span class="format_number price-display">{{i.list_size.all.last.Price}}</span>đ
-            </div>
-            <div class="product-select-wrap">
-              <select class="product-select">
-                {% for j in i.list_size.all %}
-                <option data-price="{{j.Price}}" {% if forloop.last %}selected{% endif %}>{{j.Name}}</option>
-                {% endfor %}
-              </select>
-              <span class="product-select-icon">
-                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-              </span>
-            </div>
-            {% else %}
-            <a href="{% url 'about_lien_he_client' %}" class="btn-product-detail">
-              <i class="fas fa-phone-alt"></i> Liên hệ
-            </a>
-            {% endif %}
-          </div>
-        </div>
-      </div>
+      {% include 'sleekweb/client/partials/product_card.html' %}
       {% endfor %}
     </div>
   </div>
@@ -297,10 +264,5 @@
 }
 </style>
 
-<script>
-  $(document).on('click', '.product-card[data-href]', function(e){
-    if ($(e.target).closest('a, select, option, button, .product-select-wrap').length) return;
-    window.location.href = $(this).data('href');
-  });
-</script>
+
 {% endblock %}
